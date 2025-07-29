@@ -1,0 +1,83 @@
+{
+  "data": [
+    {
+      "type": "card",
+      "border_color": "#4CAF50",
+      "size": "medium",
+      "modules": [
+        {
+          "type": "section",
+          "paragraph": [
+            {
+              "type": "markdown",
+              "text": "<div style=\"background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 16px; border-radius: 12px; margin-bottom: 16px; text-align: center;\"><span style=\"color: #ffffff; font-size: 24px; font-weight: bold;\">@{{.Username}}</span> <span style=\"color: #ffffff; font-size: 24px; margin-left: 8px;\">签到成功 ✅</span></div>"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "paragraph": [
+            {
+              "type": "markdown",
+              "text": "<div style=\"background: #f8f9fa; padding: 12px; border-radius: 8px; border-left: 4px solid #28a745;\"><span style=\"font-size: 16px; color: #495057;\">获得{{.PointName}}：</span><span style=\"color: #28a745; font-size: 18px; font-weight: bold;\">+{{.CountPoints}}</span></div>"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "paragraph": [
+            {
+              "type": "markdown",
+              "text": "<div style=\"background: #e9ecef; padding: 8px 12px; border-radius: 6px; font-style: italic;\"><span style=\"color: #6c757d; font-size: 12px;\">🎁 基础奖励{{.BasePrize}}分 + 🔥 连续签到奖励{{.ContinuousPrize}}分 + 📈 累计签到奖励{{.CumulativePrize}}分</span></div>"
+            }
+          ]
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "section",
+          "paragraph": [
+            {
+              "type": "markdown",
+              "text": "<div style=\"text-align: center; padding: 12px; background: #fff3cd; border-radius: 8px; border: 1px solid #ffeaa7;\"><span style=\"font-size: 14px; font-weight: bold; color: #856404;\">📊 累计{{.PointName}}</span><br><span style=\"font-size: 20px; font-weight: bold; color: #856404;\">+{{.CumulativePoints}}</span></div>",
+              "width": "33.3%"
+            },
+            {
+              "type": "markdown",
+              "text": "<div style=\"text-align: center; padding: 12px; background: #d1ecf1; border-radius: 8px; border: 1px solid #bee5eb;\"><span style=\"font-size: 14px; font-weight: bold; color: #0c5460;\">🔥 连续签到</span><br><span style=\"color: #0c5460; font-size: 20px; font-weight: bold;\">{{.ContinuousDay}}</span></div>",
+              "width": "33.3%"
+            },
+            {
+              "type": "markdown",
+              "text": "<div style=\"text-align: center; padding: 12px; background: #d4edda; border-radius: 8px; border: 1px solid #c3e6cb;\"><span style=\"font-size: 14px; font-weight: bold; color: #155724;\">📅 累计签到</span><br><span style=\"color: #155724; font-size: 20px; font-weight: bold;\">{{.CumulativeDay}}</span></div>",
+              "width": "33.3%"
+            }
+          ]
+        },
+        {
+          "type": "button-group",
+          "btns": [
+            {
+              "type": "button",
+              "event": "server",
+              "value": "checkin",
+              "text": "🎯 每日签到",
+              "theme": "success",
+              "style": "width:100%; height:48px; font-size: 16px; font-weight: bold; border-radius: 12px; background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; border: none; box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3); transition: all 0.3s ease;"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "paragraph": [
+            {
+              "type": "markdown",
+              "text": "<div style=\"background: #f8f9fa; padding: 16px; border-radius: 8px; border: 1px solid #dee2e6;\"><div style=\"margin-bottom: 8px;\"><span style=\"color: #495057; font-size: 13px;\">🎤 语音奖励：</span><span style=\"color: #6f42c1; font-weight: bold;\">{{.AudioTaskType}}语音{{.AudioTaskTime}}分钟</span><span style=\"color: #495057; font-size: 13px;\"> 获得 </span><span style=\"color: #28a745; font-weight: bold;\">{{.AudioTaskPrize}}{{.PointName}}</span></div><div><span style=\"color: #495057; font-size: 13px;\">💬 聊天奖励：</span><span style=\"color: #17a2b8; font-weight: bold;\">{{.ChatTaskType}}文字频道发送消息</span><span style=\"color: #495057; font-size: 13px;\"> 获得 </span><span style=\"color: #28a745; font-weight: bold;\">{{.ChatTaskPrize}}{{.PointName}}</span></div></div>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
