@@ -4,6 +4,7 @@ import (
 	"embed"
 	"github.com/gin-gonic/gin"
 	"goWatchYourself/global"
+	"goWatchYourself/method"
 	"goWatchYourself/models"
 	"goWatchYourself/watcher"
 	"html/template"
@@ -23,6 +24,8 @@ func initEngine() {
 	{
 		v1.GET("/index", renderIndex)
 		v1.POST("/index", formHandle)
+		v1.POST("/textreplace", method.HandleTextReplace)
+		v1.GET("/textreplace", renderTextReplace)
 	}
 
 	global.Engine = e
@@ -54,4 +57,8 @@ func formHandle(c *gin.Context) {
 
 func renderIndex(c *gin.Context) {
 	c.HTML(http.StatusOK, "index.gohtml", nil)
+}
+
+func renderTextReplace(c *gin.Context) {
+	c.HTML(http.StatusOK, "textreplace.gohtml", nil)
 }

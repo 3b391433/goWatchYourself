@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>文本替换工具</title>
+    <style>
+        html{
+            height: 100%;
+            width: 100%;
+            display: flex;
+        }
+        body{
+            margin: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        #lk{
+            flex: 1;
+            background: aquamarine;
+            padding: 1rem;
+        }
+        #fm{
+            flex: 8;
+            background: bisque;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        #fm .container{
+            border: solid;
+            border-radius: 1rem;
+            width: 80%;
+            text-align: center;
+            padding: 2rem;
+            background: white;
+        }
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            margin: 1rem 0;
+            padding: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 0.5rem;
+            resize: vertical;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 0.5rem;
+            border-left: 4px solid #007bff;
+        }
+        .error {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div id="lk">
+        <a href="/">返回首页</a> | 
+        <strong>文本替换工具 - 将 [zx ? xz] 格式替换为 /{t:?,b:随机数,c:随机} 格式</strong>
+    </div>
+    <div id="fm">
+        <div class="container">
+            <h2>文本替换工具</h2>
+            <p>输入包含 <code>[zx ? xz]</code> 格式的文本，工具会自动将其替换为 <code>/{t:?,b:随机数,c:随机}</code> 格式</p>
+            
+            <form id="textForm">
+                <div>
+                    <label for="inputText">输入文本：</label>
+                    <textarea id="inputText" name="text" placeholder="请输入包含 [zx ? xz] 格式的文本..."></textarea>
+                </div>
+                <button type="submit">替换文本</button>
+            </form>
+            
+            <div id="result" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('textForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const text = document.getElementById('inputText').value;
+            const resultDiv = document.getElementById('result');
+            
+            if (!text.trim()) {
+                resultDiv.innerHTML = '<div class="result error">请输入要处理的文本</div>';
+                resultDiv.style.display = 'block';
+                return;
+            }
+            
+            try {
+                const response = await fetch('/textreplace', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ text: text })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <div class="result">
+                            <h3>替换结果：</h3>
+                            <div>
+                                <strong>原始文本：</strong>
+                                <div style="background: #e9ecef; padding: 1rem; margin: 0.5rem 0; border-radius: 0.25rem; text-align: left;">${data.original_text}</div>
+                            </div>
+                            <div>
+                                <strong>替换后文本：</strong>
+                                <div style="background: #d4edda; padding: 1rem; margin: 0.5rem 0; border-radius: 0.25rem; text-align: left;">${data.processed_text}</div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `<div class="result error">错误：${data.message}</div>`;
+                }
+                
+                resultDiv.style.display = 'block';
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="result error">请求失败：${error.message}</div>`;
+                resultDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
