@@ -1,0 +1,92 @@
+{
+  "data": [
+    {
+      "type": "card",
+      "border_color": "#4CAF50",
+      "size": "medium",
+      "css_classes": ["checkin-card"],
+      "modules": [
+        {
+          "type": "section",
+          "css_classes": ["header-section"],
+          "paragraph": [
+            {
+              "type": "markdown",
+              "text": "<div class=\"success-header\"><span class=\"username\">@{{.Username}}</span> <span class=\"success-text\">签到成功 ✅</span></div>"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "css_classes": ["points-section"],
+          "paragraph": [
+            {
+              "type": "markdown",
+              "text": "<div class=\"points-earned\"><span class=\"points-label\">获得{{.PointName}}：</span><span class=\"points-value\">+{{.CountPoints}}</span></div>"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "css_classes": ["breakdown-section"],
+          "paragraph": [
+            {
+              "type": "markdown",
+              "text": "<div class=\"points-breakdown\"><span class=\"breakdown-text\">🎁 基础奖励{{.BasePrize}}分 + 🔥 连续签到奖励{{.ContinuousPrize}}分 + 📈 累计签到奖励{{.CumulativePrize}}分</span></div>"
+            }
+          ]
+        },
+        {
+          "type": "divider",
+          "css_classes": ["custom-divider"]
+        },
+        {
+          "type": "section",
+          "css_classes": ["stats-section"],
+          "paragraph": [
+            {
+              "type": "markdown",
+              "text": "<div class=\"stat-card stat-card-yellow\"><span class=\"stat-label\">📊 累计{{.PointName}}</span><br><span class=\"stat-value\">+{{.CumulativePoints}}</span></div>",
+              "width": "33.3%"
+            },
+            {
+              "type": "markdown",
+              "text": "<div class=\"stat-card stat-card-blue\"><span class=\"stat-label\">🔥 连续签到</span><br><span class=\"stat-value\">{{.ContinuousDay}}</span></div>",
+              "width": "33.3%"
+            },
+            {
+              "type": "markdown",
+              "text": "<div class=\"stat-card stat-card-green\"><span class=\"stat-label\">📅 累计签到</span><br><span class=\"stat-value\">{{.CumulativeDay}}</span></div>",
+              "width": "33.3%"
+            }
+          ]
+        },
+        {
+          "type": "button-group",
+          "css_classes": ["button-section"],
+          "btns": [
+            {
+              "type": "button",
+              "event": "server",
+              "value": "checkin",
+              "text": "🎯 每日签到",
+              "theme": "success",
+              "css_classes": ["checkin-button"]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "css_classes": ["tasks-section"],
+          "paragraph": [
+            {
+              "type": "markdown",
+              "text": "<div class=\"tasks-info\"><div class=\"task-item\"><span class=\"task-icon\">🎤</span><span class=\"task-label\">语音奖励：</span><span class=\"task-type\">{{.AudioTaskType}}语音{{.AudioTaskTime}}分钟</span><span class=\"task-reward\">获得{{.AudioTaskPrize}}{{.PointName}}</span></div><div class=\"task-item\"><span class=\"task-icon\">💬</span><span class=\"task-label\">聊天奖励：</span><span class=\"task-type\">{{.ChatTaskType}}文字频道发送消息</span><span class=\"task-reward\">获得{{.ChatTaskPrize}}{{.PointName}}</span></div></div>"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "css": ".checkin-card { border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.12); } .success-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; text-align: center; color: white; } .username { font-size: 24px; font-weight: bold; } .success-text { font-size: 24px; margin-left: 8px; } .points-earned { background: #f8f9fa; padding: 16px; border-left: 4px solid #28a745; margin: 16px 0; } .points-label { font-size: 16px; color: #495057; } .points-value { color: #28a745; font-size: 20px; font-weight: bold; margin-left: 8px; } .points-breakdown { background: #e9ecef; padding: 12px; border-radius: 8px; margin: 12px 0; } .breakdown-text { color: #6c757d; font-size: 12px; font-style: italic; } .stats-section { display: flex; gap: 12px; margin: 16px 0; } .stat-card { text-align: center; padding: 16px; border-radius: 12px; flex: 1; } .stat-card-yellow { background: #fff3cd; border: 1px solid #ffeaa7; color: #856404; } .stat-card-blue { background: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460; } .stat-card-green { background: #d4edda; border: 1px solid #c3e6cb; color: #155724; } .stat-label { font-size: 14px; font-weight: bold; display: block; margin-bottom: 8px; } .stat-value { font-size: 24px; font-weight: bold; } .checkin-button { width: 100%; height: 52px; font-size: 16px; font-weight: bold; border-radius: 12px; background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; border: none; box-shadow: 0 4px 16px rgba(40, 167, 69, 0.3); transition: all 0.3s ease; cursor: pointer; } .checkin-button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4); } .tasks-info { background: #f8f9fa; padding: 16px; border-radius: 12px; border: 1px solid #dee2e6; margin-top: 16px; } .task-item { margin-bottom: 12px; display: flex; align-items: center; gap: 8px; } .task-item:last-child { margin-bottom: 0; } .task-icon { font-size: 16px; } .task-label { color: #495057; font-size: 13px; } .task-type { color: #6f42c1; font-weight: bold; } .task-reward { color: #28a745; font-weight: bold; }"
+}
